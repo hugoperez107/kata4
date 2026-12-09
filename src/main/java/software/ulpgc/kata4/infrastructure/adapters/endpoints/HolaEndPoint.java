@@ -30,7 +30,7 @@ public class HolaEndPoint implements EndPoint {
                     .result(GSON.toJson(new ErrorResponse(400, "El nombre no puede estar vacío.")));
             return;
         }
-        String json = GSON.toJson(Map.of("message", "Hola " + name + "!!!"));
+        String json = GSON.toJson(Map.of("greeting", "Bienvenido, " + name + "!!!"));
         context.status(HttpStatus.OK)
                 .contentType(ContentType.APPLICATION_JSON)
                 .result(json);
