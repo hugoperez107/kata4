@@ -21,7 +21,7 @@ public class Main {
 
     private static void create(JavalinConfig config) {
         Gson gson = new GsonBuilder().disableHtmlEscaping().create();
-        config.routes.get("/hola/{name}", context -> HolaEndPoint.use(context).execute());
+        config.routes.get("/saludo/{name}", context -> HolaEndPoint.use(context).execute());
         config.routes.get("/fibonacci", context -> FibonacciEndPoint.use(new FibonacciCalculationUseCase(new JsonSeriesSerializer()), context).execute());
         config.routes.error(404, context -> context.status(HttpStatus.NOT_FOUND)
                 .contentType(ContentType.APPLICATION_JSON)
