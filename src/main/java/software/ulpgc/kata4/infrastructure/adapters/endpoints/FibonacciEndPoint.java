@@ -27,7 +27,7 @@ public class FibonacciEndPoint implements EndPoint {
     public void execute() {
         String param = context.queryParam("n");
         if (param == null || param.isBlank()) {
-            sendError(HttpStatus.BAD_REQUEST, "El parámetro 'n' es obligatorio.");
+            sendError(HttpStatus.BAD_REQUEST, "Falta el parámetro 'n' en la petición. Indica cuántos términos deseas calcular.");
             return;
         }
 
